@@ -1,0 +1,12 @@
+torch==2.6.0
+torchvision==0.21.0
+timm==1.0.31
+transformers==5.25.0
+huggingface-hub==2.8.0
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy
+pillow
+pandas
+tqdm
+ipython
