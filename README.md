@@ -4,6 +4,21 @@
 
 Built for the [FCIS 2026 Top View Scene Classification challenge](https://www.kaggle.com/competitions/fcis-2026-nn-top-view-scene-classification). This repository documents the selected hybrid experiment, Exp24. All metrics below are local validation results. The competition specifies neural networks only for final submissions. Use the neural-only mode to exclude the classical k-NN classifier.
 
+## Explore the notebooks
+
+**[Start with the final Exp24 notebook](notebooks/Exp24.ipynb)** for the complete pipeline. To follow the experiments in order, read down the table.
+
+| Notebook | Question | What to look for |
+|---|---|---|
+| [Exp10 · Neural baseline](notebooks/exp10_grouped_oof.ipynb) | Does learning residential density help? | Grouped folds, the optional ordinal loss and the three-model baseline |
+| [Exp21n · Image retrieval](notebooks/exp21n.ipynb) | Which labeled images look most like this tile? | Cosine search, five versus twenty neighbors and visual examples |
+| [Exp22 · First hybrid](notebooks/Exp22.ipynb) | Can retrieval correct neural errors? | PCA whitening with 256 components and probability blending |
+| [Exp24 · Selected solution](notebooks/Exp24.ipynb) | How much detail should PCA retain? | The dimension sweep and final 768-component model |
+
+Exp10 and Exp21n are public copies of the original experiment notebooks. They use the official Kaggle input in place of the private download link. For Exp21n's comparison cells, attach the extracted Exp10 outputs containing **oof.npz** and **test.npz**. This replaces the embedded prediction array.
+
+Exp22 and Exp24 package training and replay in standalone notebooks. Import either into Kaggle, attach the extracted competition data, enable GPU and internet, and choose **train** in the first code cell. You can skip the earlier notebooks. Replay mode requires the corresponding private cache. For a reusable offline model bundle, follow the script instructions below.
+
 ## Why look up similar images?
 
 A neighborhood can sit near the boundary between sparse and medium residential. A classifier learns a general rule for that boundary. Retrieval adds a second piece of evidence by looking at how visually similar neighborhoods were labeled.
